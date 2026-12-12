@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engineering Portfolio | Your Name</title>
-<meta name="description" content="Electrical and Electronics Engineering student portfolio, projects, skills and certifications.">
+<meta name="description" content="CHONG WEY KEN - Electrical and Electronics Engineering Portfolio">
+<title>CHONG WEY KEN | Engineering Portfolio</title>
 
 <style>
 :root {
@@ -63,11 +63,10 @@ header {
 }
 
 nav {
-    min-height: 70px;
+    min-height: 72px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
 }
 
 .logo {
@@ -83,25 +82,27 @@ nav {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 27px;
 }
 
 .nav-links a {
     font-size: 13px;
     color: var(--muted);
+    transition: .2s;
 }
 
 .nav-links a:hover {
     color: var(--accent);
 }
 
-.theme-btn {
+.theme-btn, .menu-btn {
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
     padding: 9px 13px;
     cursor: pointer;
     border-radius: 4px;
+    font-size: 16px;
 }
 
 .menu-btn {
@@ -111,22 +112,22 @@ nav {
 /* HERO */
 
 .hero {
-    padding: 110px 0 100px;
+    padding: 120px 0 115px;
     border-bottom: 1px solid var(--border);
 }
 
 .eyebrow {
     color: var(--accent);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 68px);
+    font-size: clamp(40px, 6vw, 70px);
     line-height: 1.12;
-    max-width: 780px;
+    max-width: 800px;
     margin: 25px 0;
     letter-spacing: -2px;
 }
@@ -137,7 +138,7 @@ nav {
 
 .hero p {
     color: var(--muted);
-    max-width: 600px;
+    max-width: 620px;
     font-size: 17px;
 }
 
@@ -150,7 +151,7 @@ nav {
 
 .btn {
     display: inline-block;
-    padding: 12px 22px;
+    padding: 13px 23px;
     font-size: 13px;
     font-weight: bold;
     border: 1px solid var(--accent);
@@ -172,7 +173,7 @@ nav {
     opacity: .85;
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
 section {
     padding: 85px 0;
@@ -189,13 +190,13 @@ section {
 
 .section-title {
     font-size: 32px;
-    margin: 10px 0 15px;
+    margin: 10px 0 18px;
 }
 
 .section-description {
     color: var(--muted);
     max-width: 650px;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 /* ABOUT */
@@ -208,12 +209,12 @@ section {
 
 .about-grid p {
     color: var(--muted);
-    margin-bottom: 15px;
+    margin-bottom: 17px;
 }
 
 .info-box {
     border-left: 3px solid var(--accent);
-    padding: 20px;
+    padding: 22px;
     background: var(--surface);
 }
 
@@ -223,38 +224,20 @@ section {
 
 /* PROJECTS */
 
-.project-card {
+.project-link-box {
+    display: inline-block;
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 30px;
-    transition: .25s;
+    padding: 25px 30px;
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: bold;
+    transition: .2s;
 }
 
-.project-card:hover {
+.project-link-box:hover {
     border-color: var(--accent);
-    transform: translateY(-4px);
-}
-
-.project-number {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.project-card h3 {
-    font-size: 22px;
-    margin: 12px 0;
-}
-
-.project-card p {
-    color: var(--muted);
-    margin-bottom: 20px;
-}
-
-.project-link {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: bold;
+    transform: translateY(-3px);
 }
 
 /* SKILLS */
@@ -287,9 +270,10 @@ section {
 
 .skill span:last-child {
     color: var(--accent);
+    text-align: right;
 }
 
-/* CERTIFICATION */
+/* CERTIFICATIONS */
 
 .cert-card {
     padding: 30px;
@@ -300,12 +284,12 @@ section {
 
 .cert-card h3 {
     font-size: 21px;
-    margin-bottom: 8px;
+    margin: 12px 0;
 }
 
 .cert-card p {
     color: var(--muted);
-    margin: 5px 0;
+    margin: 7px 0;
 }
 
 .topics {
@@ -327,7 +311,7 @@ section {
 .contact-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 40px;
+    padding: 35px;
     max-width: 750px;
 }
 
@@ -356,7 +340,7 @@ footer {
     .nav-links {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 72px;
         left: 0;
         width: 100%;
         padding: 25px;
@@ -372,11 +356,6 @@ footer {
 
     .menu-btn {
         display: inline-block;
-        background: none;
-        border: none;
-        color: var(--text);
-        font-size: 23px;
-        cursor: pointer;
     }
 
     .about-grid,
@@ -385,7 +364,7 @@ footer {
     }
 
     .hero {
-        padding: 75px 0;
+        padding: 80px 0;
     }
 
     section {
@@ -396,6 +375,13 @@ footer {
         flex-direction: column;
     }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
 </style>
 </head>
 
@@ -404,7 +390,8 @@ footer {
 <header>
 <div class="container">
 <nav>
-    <a href="#" class="logo">EE<span>.</span> PORTFOLIO</a>
+
+    <a href="#" class="logo">CWK<span>.</span></a>
 
     <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
@@ -415,34 +402,48 @@ footer {
     </div>
 
     <div style="display:flex;gap:12px;align-items:center">
-        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle colour theme">☾</button>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button>
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
     </div>
+
 </nav>
 </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- HOME -->
 
 <div class="container">
 <div class="hero">
-    <div class="eyebrow">Electrical & Electronics Engineering</div>
 
-    <h1>Engineering Ideas Into <span>Practical Solutions.</span></h1>
+    <div class="eyebrow">
+        Electrical & Electronics Engineering
+    </div>
+
+    <h1>
+        Engineering Ideas Into
+        <span>Practical Solutions.</span>
+    </h1>
 
     <p>
-        Hello, I'm <strong>YOUR NAME</strong>, an Electrical and Electronics
-        Engineering student interested in engineering technology,
-        programming, electronics and practical problem-solving.
+        Hello, I'm <strong>CHONG WEY KEN</strong>, an Electrical and
+        Electronics Engineering student passionate about technology,
+        programming, electronics and practical engineering solutions.
+        I enjoy exploring new technologies and developing my technical
+        knowledge through hands-on projects and experimentation.
     </p>
 
     <div class="buttons">
-        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
-        <a href="resume.pdf" class="btn btn-outline">View My Resume</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="#projects" class="btn btn-primary">
+            Explore My Projects
+        </a>
+
+        <a href="mailto:chongweyken@gmail.com" class="btn btn-outline">
+            Contact Me
+        </a>
     </div>
+
 </div>
 </div>
 
@@ -450,10 +451,13 @@ footer {
 
 <section id="about">
 <div class="container">
+
     <div class="section-label">01 / Introduction</div>
+
     <h2 class="section-title">About Me</h2>
 
     <div class="about-grid">
+
         <div>
             <p>
                 I am an Electrical and Electronics Engineering student
@@ -462,31 +466,41 @@ footer {
             </p>
 
             <p>
-                My interests include electrical systems, electronics,
-                programming, instrumentation, automation and emerging
-                technologies.
+                My technical interests include electrical systems,
+                electronics, programming, instrumentation, automation
+                and emerging technologies.
             </p>
 
             <p>
-                I aim to continuously improve my technical abilities
-                and apply engineering principles to solve real-world problems.
+                I believe engineering is about turning theoretical
+                knowledge into practical solutions. My goal is to
+                continuously improve my technical capabilities and
+                contribute to meaningful engineering projects.
             </p>
         </div>
 
         <div class="info-box">
+
+            <p><strong>Name</strong></p>
+            <p>CHONG WEY KEN</p>
+
+            <br>
+
             <p><strong>Field</strong></p>
             <p>Electrical & Electronics Engineering</p>
 
             <br>
 
-            <p><strong>Education</strong></p>
-            <p>Engineering Student</p>
+            <p><strong>Technical Interests</strong></p>
+            <p>Electronics, Automation, Programming, Energy Systems</p>
 
             <br>
 
-            <p><strong>Interests</strong></p>
-            <p>Electronics, Automation, Programming, Energy Systems</p>
+            <p><strong>Career Interest</strong></p>
+            <p>Electrical Engineering & Technology</p>
+
         </div>
+
     </div>
 </div>
 </section>
@@ -495,38 +509,27 @@ footer {
 
 <section id="projects">
 <div class="container">
+
     <div class="section-label">02 / Engineering Work</div>
-    <h2 class="section-title">Projects & Technical Work</h2>
+
+    <h2 class="section-title">My Projects</h2>
 
     <p class="section-description">
-        A collection of my engineering projects, practical experiments,
-        technical reports and programming work.
-        Explore the project archive below.
+        Explore my engineering projects, technical reports,
+        laboratory experiments, programming work and other
+        engineering-related documentation.
     </p>
 
-    <div class="project-card">
-        <div class="project-number">ENGINEERING PROJECT ARCHIVE</div>
-
-        <h3>My Engineering Projects & Reports</h3>
-
-        <p>
-            Explore my complete collection of engineering projects,
-            technical documentation, laboratory reports, experiments
-            and other academic work.
-        </p>
-
-        <a
+    <a
         href="https://drive.google.com/drive/u/1/folders/1YN0NExYAmXwAe7FZLnDlRtZ9k-cInLNl"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary">
-            Explore All Projects ↗
-        </a>
-    </div>
+        class="project-link-box">
 
-    <p style="color:var(--muted);font-size:13px;margin-top:20px">
-        Project documentation and reports are hosted on Google Drive.
-    </p>
+        View My Engineering Projects on Google Drive ↗
+
+    </a>
+
 </div>
 </section>
 
@@ -534,32 +537,68 @@ footer {
 
 <section id="skills">
 <div class="container">
+
     <div class="section-label">03 / Technical Competencies</div>
+
     <h2 class="section-title">Technical Skills</h2>
 
     <p class="section-description">
-        My current technical knowledge and software proficiency.
+        My current technical skills and software proficiency.
     </p>
 
     <div class="skills-grid">
 
         <div class="skill-group">
+
             <h3>Programming</h3>
-            <div class="skill"><span>C Programming</span><span>Intermediate</span></div>
-            <div class="skill"><span>MATLAB</span><span>Intermediate</span></div>
+
+            <div class="skill">
+                <span>C Programming</span>
+                <span>Intermediate</span>
+            </div>
+
+            <div class="skill">
+                <span>MATLAB</span>
+                <span>Intermediate</span>
+            </div>
+
         </div>
 
         <div class="skill-group">
+
             <h3>Software & Tools</h3>
-            <div class="skill"><span>GitHub</span><span>Intermediate</span></div>
-            <div class="skill"><span>Microsoft Word</span><span>Intermediate</span></div>
-            <div class="skill"><span>Microsoft Excel</span><span>Intermediate</span></div>
-            <div class="skill"><span>Microsoft PowerPoint</span><span>Intermediate</span></div>
+
+            <div class="skill">
+                <span>GitHub</span>
+                <span>Intermediate</span>
+            </div>
+
+            <div class="skill">
+                <span>Microsoft Word</span>
+                <span>Intermediate</span>
+            </div>
+
+            <div class="skill">
+                <span>Microsoft Excel</span>
+                <span>Intermediate</span>
+            </div>
+
+            <div class="skill">
+                <span>Microsoft PowerPoint</span>
+                <span>Intermediate</span>
+            </div>
+
         </div>
 
         <div class="skill-group">
+
             <h3>Other Skills</h3>
-            <div class="skill"><span>AI Prompting</span><span>Intermediate</span></div>
+
+            <div class="skill">
+                <span>AI Prompting</span>
+                <span>Intermediate</span>
+            </div>
+
         </div>
 
     </div>
@@ -570,11 +609,14 @@ footer {
 
 <section id="certifications">
 <div class="container">
+
     <div class="section-label">04 / Professional Development</div>
+
     <h2 class="section-title">Certifications</h2>
 
     <div class="cert-card">
-        <div class="project-number">CERTIFICATION 001</div>
+
+        <div class="eyebrow">CERTIFICATION 001</div>
 
         <h3>Ericsson Educate – 21st Century Technologies</h3>
 
@@ -583,6 +625,7 @@ footer {
         <p><strong>Topics Covered:</strong></p>
 
         <div class="topics">
+
             <span class="topic">5G Technology</span>
             <span class="topic">Artificial Intelligence</span>
             <span class="topic">Automation</span>
@@ -590,7 +633,9 @@ footer {
             <span class="topic">Internet of Things</span>
             <span class="topic">Machine Learning</span>
             <span class="topic">Telecommunications</span>
+
         </div>
+
     </div>
 </div>
 </section>
@@ -599,20 +644,25 @@ footer {
 
 <section id="contact">
 <div class="container">
+
     <div class="section-label">05 / Get In Touch</div>
+
     <h2 class="section-title">Contact Me</h2>
 
     <div class="contact-box">
+
         <h3>Let's Connect.</h3>
 
         <p>
             I am open to connecting with engineering professionals,
-            researchers, lecturers and potential internship opportunities.
+            lecturers, researchers and potential internship opportunities.
+            Feel free to contact me through email.
         </p>
 
-        <a href="mailto:YOUR_EMAIL@gmail.com" class="btn btn-primary">
-            Email Me →
+        <a href="mailto:chongweyken@gmail.com" class="btn btn-primary">
+            chongweyken@gmail.com →
         </a>
+
     </div>
 </div>
 </section>
@@ -623,44 +673,69 @@ footer {
 
 <footer>
 <div class="container">
+
     <div class="footer-content">
-        <p>© 2026 YOUR NAME. Electrical & Electronics Engineering Portfolio.</p>
-        <p>Designed & Developed by Me.</p>
+
+        <p>
+            © 2026 CHONG WEY KEN. All Rights Reserved.
+        </p>
+
+        <p>
+            Electrical & Electronics Engineering Portfolio.
+        </p>
+
     </div>
+
 </div>
 </footer>
 
 <script>
 
 function toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme");
+
+    const current =
+        document.documentElement.getAttribute("data-theme");
 
     const next = current === "dark" ? "light" : "dark";
 
     document.documentElement.setAttribute("data-theme", next);
 
-    localStorage.setItem("portfolio-theme", next);
-
-    document.querySelector(".theme-btn").textContent =
+    document.getElementById("themeBtn").textContent =
         next === "dark" ? "☀" : "☾";
+
+    try {
+        localStorage.setItem("portfolio-theme", next);
+    } catch (error) {}
 }
 
-const savedTheme = localStorage.getItem("portfolio-theme") || "light";
-
-document.documentElement.setAttribute("data-theme", savedTheme);
-
-document.querySelector(".theme-btn").textContent =
-    savedTheme === "dark" ? "☀" : "☾";
-
 function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("active");
+
+    document.getElementById("navLinks")
+        .classList.toggle("active");
+
 }
 
 document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
-        document.getElementById("navLinks").classList.remove("active");
+
+        document.getElementById("navLinks")
+            .classList.remove("active");
+
     });
+
 });
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("portfolio-theme") || "light";
+} catch (error) {}
+
+document.documentElement.setAttribute("data-theme", savedTheme);
+
+document.getElementById("themeBtn").textContent =
+    savedTheme === "dark" ? "☀" : "☾";
 
 </script>
 
