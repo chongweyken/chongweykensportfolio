@@ -1,55 +1,87 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CHONG WEY KEN - Electrical and Electronics Engineering Portfolio">
-<title>CHONG WEY KEN | Engineering Portfolio</title>
+
+<meta name="description" content="CHONG WEY KEN — Electrical and Electronics Engineering student at Sunway University. Explore projects in PLC, SCADA, instrumentation and automation.">
+
+<meta name="theme-color" content="#f3f8f7">
+<title>CHONG WEY KEN | E&E Engineering Portfolio</title>
 
 <style>
 :root {
-    --bg: #f5f6f8;
+    --bg: #f3f8f7;
     --surface: #ffffff;
-    --text: #172033;
-    --muted: #64748b;
-    --accent: #2563eb;
-    --border: #e2e8f0;
+    --surface-alt: #e8f2f0;
+    --text: #172d30;
+    --muted: #617578;
+    --accent: #087c72;
+    --accent-dark: #06645c;
+    --border: #dce8e5;
+    --shadow: 0 12px 35px rgba(17, 57, 53, .07);
 }
 
 [data-theme="dark"] {
-    --bg: #101827;
-    --surface: #172235;
-    --text: #f1f5f9;
-    --muted: #a3afc2;
-    --accent: #60a5fa;
-    --border: #2d3b50;
+    --bg: #101d20;
+    --surface: #17282b;
+    --surface-alt: #1d3437;
+    --text: #edf6f4;
+    --muted: #a1b7b4;
+    --accent: #54c6b6;
+    --accent-dark: #83dfd1;
+    --border: #304649;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .18);
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
-    transition: background .25s, color .25s;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+    transition: background .2s, color .2s;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
 }
 
 .container {
-    width: 88%;
-    max-width: 1100px;
+    width: min(1100px, 88%);
     margin: auto;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+/* TOP PROGRESS */
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    z-index: 200;
 }
 
 /* NAVIGATION */
@@ -63,15 +95,15 @@ header {
 }
 
 nav {
-    min-height: 72px;
+    height: 70px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
 .logo {
-    font-weight: bold;
     font-size: 19px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
@@ -79,253 +111,443 @@ nav {
     color: var(--accent);
 }
 
+.nav-right,
 .nav-links {
     display: flex;
     align-items: center;
+}
+
+.nav-links {
     gap: 27px;
 }
 
 .nav-links a {
     font-size: 13px;
     color: var(--muted);
-    transition: .2s;
+    transition: color .2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
     color: var(--accent);
 }
 
-.theme-btn, .menu-btn {
+.nav-right {
+    gap: 15px;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    padding: 9px 13px;
     cursor: pointer;
-    border-radius: 4px;
-    font-size: 16px;
+    border-radius: 5px;
+    font-size: 17px;
 }
 
 .menu-btn {
     display: none;
 }
 
+/* BUTTONS */
+
+.btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 19px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* HERO */
 
 .hero {
-    padding: 120px 0 115px;
+    min-height: 490px;
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    align-items: center;
+    gap: 45px;
+    padding: 65px 0;
     border-bottom: 1px solid var(--border);
 }
 
 .eyebrow {
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
+    font-weight: 800;
+    color: var(--accent);
 }
 
 .hero h1 {
-    font-size: clamp(40px, 6vw, 70px);
-    line-height: 1.12;
-    max-width: 800px;
-    margin: 25px 0;
-    letter-spacing: -2px;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+    margin: 21px 0;
+    max-width: 670px;
 }
 
 .hero h1 span {
     color: var(--accent);
 }
 
-.hero p {
+.hero-description {
+    max-width: 580px;
     color: var(--muted);
-    max-width: 620px;
-    font-size: 17px;
+    font-size: 15px;
 }
 
-.buttons {
+.hero-buttons {
+    margin-top: 28px;
     display: flex;
-    gap: 14px;
-    margin-top: 32px;
     flex-wrap: wrap;
+    gap: 12px;
 }
 
-.btn {
-    display: inline-block;
-    padding: 13px 23px;
-    font-size: 13px;
+.hero-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-top: 4px solid var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.4px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
     font-weight: bold;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    transition: .2s;
 }
 
-.btn-primary {
-    background: var(--accent);
-    color: white;
+.hero-info {
+    border-bottom: 1px solid var(--border);
+    padding: 13px 0;
 }
 
-.btn-outline {
-    color: var(--accent);
+.hero-info:last-child {
+    border: 0;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    opacity: .85;
+.hero-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
 }
 
-/* SECTIONS */
+.hero-info strong {
+    font-size: 15px;
+}
+
+/* SHARED SECTION */
 
 section {
-    padding: 85px 0;
+    padding: 66px 0;
     border-bottom: 1px solid var(--border);
 }
 
-.section-label {
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 29px;
+}
+
+.section-number {
+    font-size: 11px;
     color: var(--accent);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
-.section-title {
-    font-size: 32px;
-    margin: 10px 0 18px;
+.section-heading h2 {
+    font-size: 29px;
+    letter-spacing: -.8px;
+    margin-top: 5px;
 }
 
-.section-description {
+.section-heading p {
+    font-size: 13px;
     color: var(--muted);
-    max-width: 650px;
-    margin-bottom: 30px;
+    max-width: 390px;
 }
 
 /* ABOUT */
 
-.about-grid {
+.about-layout {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 50px;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 28px;
 }
 
-.about-grid p {
+.about-text p {
     color: var(--muted);
-    margin-bottom: 17px;
+    font-size: 14px;
+    margin-bottom: 13px;
 }
 
-.info-box {
-    border-left: 3px solid var(--accent);
-    padding: 22px;
+.about-details {
+    padding: 23px;
     background: var(--surface);
+    border: 1px solid var(--border);
 }
 
-.info-box p {
-    margin: 5px 0;
+.detail-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-item:last-child {
+    border: 0;
+}
+
+.detail-item small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.detail-item strong {
+    font-size: 13px;
 }
 
 /* PROJECTS */
 
-.project-link-box {
-    display: inline-block;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 25px 30px;
-    color: var(--accent);
-    font-size: 17px;
-    font-weight: bold;
-    transition: .2s;
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
 }
 
-.project-link-box:hover {
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
     border-color: var(--accent);
-    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.project-number {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.project-card h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 21px 0 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.tag {
+    padding: 5px 9px;
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+}
+
+.project-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    background: none;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.archive-link {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+}
+
+.archive-link p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.archive-link strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text);
 }
 
 /* SKILLS */
 
-.skills-grid {
+.skills-layout {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
 }
 
-.skill-group {
+.skill-box {
+    padding: 23px;
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 25px;
 }
 
-.skill-group h3 {
-    margin-bottom: 18px;
-    font-size: 17px;
+.skill-box h3 {
+    font-size: 15px;
+    margin-bottom: 17px;
 }
 
-.skill {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.skill span:last-child {
-    color: var(--accent);
-    text-align: right;
-}
-
-/* CERTIFICATIONS */
-
-.cert-card {
-    padding: 30px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    max-width: 750px;
-}
-
-.cert-card h3 {
-    font-size: 21px;
-    margin: 12px 0;
-}
-
-.cert-card p {
-    color: var(--muted);
-    margin: 7px 0;
-}
-
-.topics {
+.skill-list {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
-    margin-top: 20px;
 }
 
-.topic {
-    font-size: 12px;
-    padding: 6px 12px;
+.skill-chip {
+    padding: 8px 12px;
     border: 1px solid var(--border);
+    font-size: 12px;
     color: var(--muted);
+}
+
+.skill-level {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--accent);
+}
+
+/* EXPERIENCE */
+
+.development-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.development-card {
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+}
+
+.development-card small {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.development-card h3 {
+    margin: 9px 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.development-card p {
+    color: var(--muted);
+    font-size: 12px;
 }
 
 /* CONTACT */
 
+.contact-section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+}
+
 .contact-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 35px;
-    max-width: 750px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.contact-box h2 {
+    font-size: 25px;
 }
 
 .contact-box p {
     color: var(--muted);
-    margin: 12px 0 25px;
+    font-size: 13px;
+    margin-top: 5px;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 25px 0;
+    padding: 22px 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .footer-content {
@@ -334,20 +556,101 @@ footer {
     gap: 15px;
 }
 
+/* PROJECT MODAL */
+
+dialog {
+    width: min(500px, 90%);
+    margin: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+    background: rgba(5, 24, 25, .65);
+    backdrop-filter: blur(3px);
+}
+
+.modal-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+dialog h2 {
+    font-size: 23px;
+    margin: 12px 0;
+    line-height: 1.3;
+}
+
+dialog p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+}
+
 /* MOBILE */
 
-@media(max-width: 768px) {
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0;
+        min-height: auto;
+    }
+
+    .hero-panel {
+        max-width: 550px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
     .nav-links {
         display: none;
         position: absolute;
-        top: 72px;
+        top: 70px;
         left: 0;
         width: 100%;
-        padding: 25px;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
+        padding: 20px 5%;
         flex-direction: column;
         align-items: flex-start;
+        gap: 18px;
     }
 
     .nav-links.active {
@@ -358,17 +661,32 @@ footer {
         display: inline-block;
     }
 
-    .about-grid,
-    .skills-grid {
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 10px;
+    }
+
+    .projects-grid,
+    .skills-layout,
+    .development-list {
         grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding: 80px 0;
+    .project-card {
+        min-height: 250px;
     }
 
-    section {
-        padding: 60px 0;
+    .archive-link,
+    .contact-box {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .footer-content {
@@ -377,7 +695,9 @@ footer {
 }
 
 @media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         transition: none !important;
     }
@@ -387,24 +707,38 @@ footer {
 
 <body>
 
+<div class="progress" id="progress"></div>
+
+<!-- NAVIGATION -->
+
 <header>
 <div class="container">
 <nav>
 
-    <a href="#" class="logo">CWK<span>.</span></a>
+<a href="#home" class="logo">
+CWK<span>.</span>
+</a>
 
-    <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-    </div>
+<div class="nav-links" id="navLinks">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</div>
 
-    <div style="display:flex;gap:12px;align-items:center">
-        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button>
-        <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
-    </div>
+<div class="nav-right">
+<button class="icon-btn" id="themeBtn"
+aria-label="Toggle colour theme" title="Toggle theme">
+☾
+</button>
+
+<button class="icon-btn menu-btn" id="menuBtn"
+aria-label="Toggle navigation" aria-expanded="false"
+aria-controls="navLinks">
+☰
+</button>
+</div>
 
 </nav>
 </div>
@@ -412,37 +746,69 @@ footer {
 
 <main>
 
-<!-- HOME -->
+<!-- HERO -->
 
-<div class="container">
+<div class="container" id="home">
 <div class="hero">
 
-    <div class="eyebrow">
-        Electrical & Electronics Engineering
-    </div>
+<div>
+<div class="eyebrow">
+Electrical & Electronics Engineering
+</div>
 
-    <h1>
-        Engineering Ideas Into
-        <span>Practical Solutions.</span>
-    </h1>
+<h1>
+Engineering Ideas Into
+<span>Practical Solutions.</span>
+</h1>
 
-    <p>
-        Hello, I'm <strong>CHONG WEY KEN</strong>, an Electrical and
-        Electronics Engineering student passionate about technology,
-        programming, electronics and practical engineering solutions.
-        I enjoy exploring new technologies and developing my technical
-        knowledge through hands-on projects and experimentation.
-    </p>
+<p class="hero-description">
+I'm <strong>CHONG WEY KEN</strong>, an Electrical and
+Electronics Engineering student at Sunway University.
+I am interested in instrumentation, industrial automation,
+electrical systems and engineering technology.
+I develop my knowledge through independent projects,
+technical simulations and practical experimentation.
+</p>
 
-    <div class="buttons">
-        <a href="#projects" class="btn btn-primary">
-            Explore My Projects
-        </a>
+<div class="hero-buttons">
+<a href="#projects" class="btn btn-primary">
+Explore My Work ↗
+</a>
 
-        <a href="mailto:chongweyken@gmail.com" class="btn btn-outline">
-            Contact Me
-        </a>
-    </div>
+<a href="mailto:chongweyken@gmail.com"
+class="btn btn-outline">
+Contact Me
+</a>
+</div>
+</div>
+
+<div class="hero-panel">
+
+<div class="panel-heading">
+Engineering Profile
+</div>
+
+<div class="hero-info">
+<small>University</small>
+<strong>Sunway University</strong>
+</div>
+
+<div class="hero-info">
+<small>Degree</small>
+<strong>Electrical & Electronics Engineering</strong>
+</div>
+
+<div class="hero-info">
+<small>Current CGPA</small>
+<strong class="accent">3.92</strong>
+</div>
+
+<div class="hero-info">
+<small>Career Interest</small>
+<strong>Electrical & Instrumentation Engineering</strong>
+</div>
+
+</div>
 
 </div>
 </div>
@@ -452,56 +818,60 @@ footer {
 <section id="about">
 <div class="container">
 
-    <div class="section-label">01 / Introduction</div>
+<div class="section-heading">
+<div>
+<div class="section-number">01 / INTRODUCTION</div>
+<h2>About Me</h2>
+</div>
+</div>
 
-    <h2 class="section-title">About Me</h2>
+<div class="about-layout">
 
-    <div class="about-grid">
+<div class="about-text">
+<p>
+I am an Electrical and Electronics Engineering student
+with an interest in how engineering principles are applied
+in real industrial environments.
+</p>
 
-        <div>
-            <p>
-                I am an Electrical and Electronics Engineering student
-                developing my technical knowledge through academic studies,
-                practical experiments and independent engineering projects.
-            </p>
+<p>
+My interests include process instrumentation, PLC systems,
+SCADA, electrical systems, electronics and automation.
+Through personal projects, I explore engineering concepts
+and develop technical skills beyond classroom learning.
+</p>
 
-            <p>
-                My technical interests include electrical systems,
-                electronics, programming, instrumentation, automation
-                and emerging technologies.
-            </p>
+<p>
+My long-term ambition is to contribute to the engineering
+industry, particularly in electrical and instrumentation
+applications within the energy sector.
+</p>
+</div>
 
-            <p>
-                I believe engineering is about turning theoretical
-                knowledge into practical solutions. My goal is to
-                continuously improve my technical capabilities and
-                contribute to meaningful engineering projects.
-            </p>
-        </div>
+<div class="about-details">
 
-        <div class="info-box">
+<div class="detail-item">
+<small>Full Name</small>
+<strong>CHONG WEY KEN</strong>
+</div>
 
-            <p><strong>Name</strong></p>
-            <p>CHONG WEY KEN</p>
+<div class="detail-item">
+<small>Education</small>
+<strong>Sunway University</strong>
+</div>
 
-            <br>
+<div class="detail-item">
+<small>Academic Programme</small>
+<strong>Electrical & Electronics Engineering</strong>
+</div>
 
-            <p><strong>Field</strong></p>
-            <p>Electrical & Electronics Engineering</p>
+<div class="detail-item">
+<small>Current Academic Result</small>
+<strong class="accent">CGPA 3.92</strong>
+</div>
 
-            <br>
-
-            <p><strong>Technical Interests</strong></p>
-            <p>Electronics, Automation, Programming, Energy Systems</p>
-
-            <br>
-
-            <p><strong>Career Interest</strong></p>
-            <p>Electrical Engineering & Technology</p>
-
-        </div>
-
-    </div>
+</div>
+</div>
 </div>
 </section>
 
@@ -510,25 +880,114 @@ footer {
 <section id="projects">
 <div class="container">
 
-    <div class="section-label">02 / Engineering Work</div>
+<div class="section-heading">
+<div>
+<div class="section-number">02 / SELECTED ENGINEERING WORK</div>
+<h2>Featured Projects</h2>
+</div>
 
-    <h2 class="section-title">My Projects</h2>
+<p>
+A selection of engineering projects demonstrating
+my interests in automation, instrumentation and monitoring.
+</p>
+</div>
 
-    <p class="section-description">
-        Explore my engineering projects, technical reports,
-        laboratory experiments, programming work and other
-        engineering-related documentation.
-    </p>
+<div class="projects-grid">
 
-    <a
-        href="https://drive.google.com/drive/u/1/folders/1YN0NExYAmXwAe7FZLnDlRtZ9k-cInLNl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-link-box">
+<!-- PROJECT 1 -->
 
-        View My Engineering Projects on Google Drive ↗
+<article class="project-card">
 
-    </a>
+<div class="project-number">PROJECT 001</div>
+
+<h3>4-Way PLC Traffic Light Digital Twin</h3>
+
+<p>
+A digital twin project exploring traffic-light
+control and four-way junction automation.
+</p>
+
+<div class="project-tags">
+<span class="tag">PLC</span>
+<span class="tag">Automation</span>
+<span class="tag">Control Systems</span>
+</div>
+
+<button class="project-action"
+data-project="plc">
+View Project Details <span>↗</span>
+</button>
+
+</article>
+
+<!-- PROJECT 2 -->
+
+<article class="project-card">
+
+<div class="project-number">PROJECT 002</div>
+
+<h3>Differential Pressure Transmitter Simulator</h3>
+
+<p>
+An interactive browser-based engineering simulator
+created to explore differential-pressure transmitter
+principles and instrumentation concepts.
+</p>
+
+<div class="project-tags">
+<span class="tag">Instrumentation</span>
+<span class="tag">Pressure</span>
+<span class="tag">Simulation</span>
+</div>
+
+<button class="project-action"
+data-project="dp">
+View Project Details <span>↗</span>
+</button>
+
+</article>
+
+<!-- PROJECT 3 -->
+
+<article class="project-card">
+
+<div class="project-number">PROJECT 003</div>
+
+<h3>Mini SCADA Monitoring System</h3>
+
+<p>
+An independent engineering project exploring
+industrial monitoring and supervisory control
+system concepts.
+</p>
+
+<div class="project-tags">
+<span class="tag">SCADA</span>
+<span class="tag">Monitoring</span>
+<span class="tag">Industrial Systems</span>
+</div>
+
+<button class="project-action"
+data-project="scada">
+View Project Details <span>↗</span>
+</button>
+
+</article>
+
+</div>
+
+<div class="archive-link">
+<div>
+<strong>Explore My Complete Project Archive</strong>
+<p>Reports, simulations, experiments and engineering documentation.</p>
+</div>
+
+<a class="btn btn-primary"
+href="https://drive.google.com/drive/u/1/folders/1YN0NExYAmXwAe7FZLnDlRtZ9k-cInLNl"
+target="_blank" rel="noopener noreferrer">
+Open Google Drive ↗
+</a>
+</div>
 
 </div>
 </section>
@@ -538,134 +997,126 @@ footer {
 <section id="skills">
 <div class="container">
 
-    <div class="section-label">03 / Technical Competencies</div>
+<div class="section-heading">
+<div>
+<div class="section-number">03 / TECHNICAL COMPETENCIES</div>
+<h2>Technical Skills</h2>
+</div>
+</div>
 
-    <h2 class="section-title">Technical Skills</h2>
+<div class="skills-layout">
 
-    <p class="section-description">
-        My current technical skills and software proficiency.
-    </p>
+<div class="skill-box">
+<h3>Programming & Engineering Tools</h3>
 
-    <div class="skills-grid">
+<div class="skill-list">
+<span class="skill-chip">C Programming</span>
+<span class="skill-chip">MATLAB</span>
+<span class="skill-chip">GitHub</span>
+</div>
 
-        <div class="skill-group">
+<div class="skill-level">Self-reported proficiency: Intermediate</div>
+</div>
 
-            <h3>Programming</h3>
+<div class="skill-box">
+<h3>Productivity & Digital Tools</h3>
 
-            <div class="skill">
-                <span>C Programming</span>
-                <span>Intermediate</span>
-            </div>
+<div class="skill-list">
+<span class="skill-chip">Microsoft Word</span>
+<span class="skill-chip">Microsoft Excel</span>
+<span class="skill-chip">PowerPoint</span>
+<span class="skill-chip">AI Prompting</span>
+</div>
 
-            <div class="skill">
-                <span>MATLAB</span>
-                <span>Intermediate</span>
-            </div>
+<div class="skill-level">Self-reported proficiency: Intermediate</div>
+</div>
 
-        </div>
+<div class="skill-box" style="grid-column: 1 / -1;">
+<h3>Engineering Areas of Interest</h3>
 
-        <div class="skill-group">
+<div class="skill-list">
+<span class="skill-chip">Industrial Automation</span>
+<span class="skill-chip">Process Instrumentation</span>
+<span class="skill-chip">PLC Systems</span>
+<span class="skill-chip">SCADA</span>
+<span class="skill-chip">Electrical Systems</span>
+<span class="skill-chip">Control Systems</span>
+<span class="skill-chip">Energy Technology</span>
+</div>
 
-            <h3>Software & Tools</h3>
+</div>
 
-            <div class="skill">
-                <span>GitHub</span>
-                <span>Intermediate</span>
-            </div>
-
-            <div class="skill">
-                <span>Microsoft Word</span>
-                <span>Intermediate</span>
-            </div>
-
-            <div class="skill">
-                <span>Microsoft Excel</span>
-                <span>Intermediate</span>
-            </div>
-
-            <div class="skill">
-                <span>Microsoft PowerPoint</span>
-                <span>Intermediate</span>
-            </div>
-
-        </div>
-
-        <div class="skill-group">
-
-            <h3>Other Skills</h3>
-
-            <div class="skill">
-                <span>AI Prompting</span>
-                <span>Intermediate</span>
-            </div>
-
-        </div>
-
-    </div>
+</div>
 </div>
 </section>
 
-<!-- CERTIFICATIONS -->
+<!-- PROFESSIONAL DEVELOPMENT -->
 
-<section id="certifications">
+<section id="experience">
 <div class="container">
 
-    <div class="section-label">04 / Professional Development</div>
+<div class="section-heading">
+<div>
+<div class="section-number">04 / PROFESSIONAL DEVELOPMENT</div>
+<h2>Learning & Experience</h2>
+</div>
+</div>
 
-    <h2 class="section-title">Certifications</h2>
+<div class="development-list">
 
-    <div class="cert-card">
+<div class="development-card">
+<small>VIRTUAL JOB SIMULATION · FORAGE</small>
 
-        <div class="eyebrow">CERTIFICATION 001</div>
+<h3>Siemens Operations Industrial Engineer</h3>
 
-        <h3>Ericsson Educate – 21st Century Technologies</h3>
+<p>
+Completed 15 December 2026. Practical activities
+included time studies and proposing layout improvements.
+This was a virtual job simulation, not employment.
+</p>
+</div>
 
-        <p><strong>Issued:</strong> 16 September 2026</p>
+<div class="development-card">
+<small>TECHNOLOGY CERTIFICATE</small>
 
-        <p><strong>Topics Covered:</strong></p>
+<h3>Ericsson Educate – 21st Century Technologies</h3>
 
-        <div class="topics">
+<p>
+Issued 16 September 2026. Topics included 5G,
+artificial intelligence, automation, data science,
+IoT, machine learning and telecommunications.
+</p>
+</div>
 
-            <span class="topic">5G Technology</span>
-            <span class="topic">Artificial Intelligence</span>
-            <span class="topic">Automation</span>
-            <span class="topic">Data Science</span>
-            <span class="topic">Internet of Things</span>
-            <span class="topic">Machine Learning</span>
-            <span class="topic">Telecommunications</span>
-
-        </div>
-
-    </div>
+</div>
 </div>
 </section>
 
 <!-- CONTACT -->
 
-<section id="contact">
+<div class="contact-section" id="contact">
 <div class="container">
 
-    <div class="section-label">05 / Get In Touch</div>
+<div class="contact-box">
 
-    <h2 class="section-title">Contact Me</h2>
+<div>
+<div class="section-number">05 / LET'S CONNECT</div>
+<h2>Let's Connect.</h2>
 
-    <div class="contact-box">
-
-        <h3>Let's Connect.</h3>
-
-        <p>
-            I am open to connecting with engineering professionals,
-            lecturers, researchers and potential internship opportunities.
-            Feel free to contact me through email.
-        </p>
-
-        <a href="mailto:chongweyken@gmail.com" class="btn btn-primary">
-            chongweyken@gmail.com →
-        </a>
-
-    </div>
+<p>
+Open to connecting with engineering professionals,
+lecturers and potential internship opportunities.
+</p>
 </div>
-</section>
+
+<a href="mailto:chongweyken@gmail.com"
+class="btn btn-primary">
+Send Me an Email ↗
+</a>
+
+</div>
+</div>
+</div>
 
 </main>
 
@@ -674,57 +1125,67 @@ footer {
 <footer>
 <div class="container">
 
-    <div class="footer-content">
+<div class="footer-content">
 
-        <p>
-            © 2026 CHONG WEY KEN. All Rights Reserved.
-        </p>
+<p>
+© <span id="year"></span> CHONG WEY KEN. All Rights Reserved.
+</p>
 
-        <p>
-            Electrical & Electronics Engineering Portfolio.
-        </p>
+<p>
+Electrical & Electronics Engineering Portfolio.
+</p>
 
-    </div>
-
+</div>
 </div>
 </footer>
 
+<!-- PROJECT DETAILS DIALOG -->
+
+<dialog id="projectDialog">
+
+<button class="modal-close" id="closeDialog"
+aria-label="Close project details">×</button>
+
+<div class="modal-label" id="modalLabel">
+ENGINEERING PROJECT
+</div>
+
+<h2 id="modalTitle">Project Title</h2>
+
+<p id="modalDescription">Project description.</p>
+
+<div class="modal-actions">
+
+<a href="#" target="_blank"
+rel="noopener noreferrer"
+class="btn btn-primary"
+id="modalLink">
+Open Project ↗
+</a>
+
+<button class="btn btn-outline" id="modalCloseBtn">
+Close
+</button>
+
+</div>
+</dialog>
+
 <script>
 
-function toggleTheme() {
+/* THEME SWITCH */
 
-    const current =
-        document.documentElement.getAttribute("data-theme");
+const themeBtn = document.getElementById("themeBtn");
 
-    const next = current === "dark" ? "light" : "dark";
-
-    document.documentElement.setAttribute("data-theme", next);
-
-    document.getElementById("themeBtn").textContent =
-        next === "dark" ? "☀" : "☾";
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeBtn.textContent = theme === "dark" ? "☀" : "☾";
 
     try {
-        localStorage.setItem("portfolio-theme", next);
-    } catch (error) {}
+        localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+        // Theme still works for the current session.
+    }
 }
-
-function toggleMenu() {
-
-    document.getElementById("navLinks")
-        .classList.toggle("active");
-
-}
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        document.getElementById("navLinks")
-            .classList.remove("active");
-
-    });
-
-});
 
 let savedTheme = "light";
 
@@ -732,10 +1193,135 @@ try {
     savedTheme = localStorage.getItem("portfolio-theme") || "light";
 } catch (error) {}
 
-document.documentElement.setAttribute("data-theme", savedTheme);
+setTheme(savedTheme);
 
-document.getElementById("themeBtn").textContent =
-    savedTheme === "dark" ? "☀" : "☾";
+themeBtn.addEventListener("click", () => {
+    const current =
+        document.documentElement.getAttribute("data-theme");
+
+    setTheme(current === "dark" ? "light" : "dark");
+});
+
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.textContent = isOpen ? "×" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+/* PROJECT DETAILS */
+
+const projects = {
+
+    plc: {
+        number: "PROJECT 001 · PLC & AUTOMATION",
+        title: "4-Way PLC Traffic Light Digital Twin",
+        description:
+            "A four-way traffic-light digital twin project developed to explore PLC-based traffic control, junction sequencing and industrial automation concepts. The project includes a simulation and supporting engineering documentation.",
+        link:
+            "https://github.com/chongweyken/4-Way-PLC-Traffic-Light-Digital-Twin-Simulation"
+    },
+
+    dp: {
+        number: "PROJECT 002 · PROCESS INSTRUMENTATION",
+        title: "Differential Pressure Transmitter Simulator",
+        description:
+            "An interactive web-based learning simulator for understanding differential pressure transmitters. It supports the exploration of instrumentation principles through a visual engineering interface.",
+        link:
+            "https://chongweyken.github.io/Differential-Pressure-Transmitter/"
+    },
+
+    scada: {
+        number: "PROJECT 003 · INDUSTRIAL MONITORING",
+        title: "Mini SCADA Monitoring System",
+        description:
+            "An independent engineering project exploring supervisory control and data acquisition concepts. The project is documented in an engineering report and forms part of my industrial monitoring portfolio.",
+        link:
+            "https://drive.google.com/drive/u/1/folders/1YN0NExYAmXwAe7FZLnDlRtZ9k-cInLNl"
+    }
+
+};
+
+const dialog = document.getElementById("projectDialog");
+const modalLabel = document.getElementById("modalLabel");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalLink = document.getElementById("modalLink");
+
+document.querySelectorAll("[data-project]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const project = projects[button.dataset.project];
+
+        if (!project) return;
+
+        modalLabel.textContent = project.number;
+        modalTitle.textContent = project.title;
+        modalDescription.textContent = project.description;
+        modalLink.href = project.link;
+
+        dialog.showModal();
+    });
+
+});
+
+function closeDialog() {
+    dialog.close();
+}
+
+document.getElementById("closeDialog")
+    .addEventListener("click", closeDialog);
+
+document.getElementById("modalCloseBtn")
+    .addEventListener("click", closeDialog);
+
+dialog.addEventListener("click", event => {
+    if (event.target === dialog) {
+        closeDialog();
+    }
+});
+
+
+/* SCROLL PROGRESS */
+
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+    progress.style.width = percentage + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+updateProgress();
+
+
+/* AUTOMATIC FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 </script>
 
